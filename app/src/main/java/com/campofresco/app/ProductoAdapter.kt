@@ -1,58 +1,54 @@
 package com.campofresco.app
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
+import java.text.NumberFormat
+import java.util.Locale
 
-/**
- * Adapter del RecyclerView que muestra las ofertas y productos
- * en tarjetas (CardView).
- */
-class ProductoAdapter(private val listaProductos: List<Producto>) :
-    RecyclerView.Adapter<ProductoAdapter.ProductoViewHolder>() {
+class ProductoAdapter(
+    private val listaProductos: List<Producto>
+) : RecyclerView.Adapter<ProductoAdapter.ProductoViewHolder>() {
 
-    /** ViewHolder: referencias a los elementos visuales de item_producto.xml */
-    class ProductoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val imgProducto: ImageView = itemView.findViewById(R.id.imgProducto)
-        val txtNombre: TextView = itemView.findViewById(R.id.txtNombreProducto)
-        val txtPrecio: TextView = itemView.findViewById(R.id.txtPrecioProducto)
-        val txtOferta: TextView = itemView.findViewById(R.id.txtEtiquetaOferta)
-        val btnAgregar: Button = itemView.findViewById(R.id.btnAgregarProducto)
+    class ProductoViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val ivProducto: ImageView = view.findViewById(R.id.ivProducto)
+        val tvNombreProducto: TextView = view.findViewById(R.id.tvNombreProducto)
+        val tvPrecioProducto: TextView = view.findViewById(R.id.tvPrecioProducto)
+        val btnPedirProducto: Button = view.findViewById(R.id.btnPedirProducto)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductoViewHolder {
-        val vista = LayoutInflater.from(parent.context)
+        val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_producto, parent, false)
-        return ProductoViewHolder(vista)
+        return ProductoViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: ProductoViewHolder, position: Int) {
         val producto = listaProductos[position]
-        holder.imgProducto.setImageResource(producto.imagenResId)
-        holder.txtNombre.text = producto.nombre
-        holder.txtPrecio.text = "$${producto.precio} / ${producto.unidad}"
+        holder.ivProducto.setImageResource(producto.imagenResId)
+        holder.tvNombreProducto.text = producto.nombre
+        holder.tvPrecioProducto.text = "${formatearPesos(producto.precioPorKilo)} / kg"
 
-        // Etiqueta amarilla de oferta
-        if (producto.enOferta) {
-            holder.txtOferta.visibility = View.VISIBLE
-            holder.txtOferta.text = "-${producto.descuento}% OFERTA"
-        } else {
-            holder.txtOferta.visibility = View.GONE
-        }
-
-        holder.btnAgregar.setOnClickListener {
-            Toast.makeText(
-                holder.itemView.context,
-                "${producto.nombre} agregado al carrito 🛒",
-                Toast.LENGTH_SHORT
-            ).show()
+        holder.btnPedirProducto.setOnClickListener {
+            val context = holder.itemView.context
+            val intent = Intent(context, PedidoActivity::class.java).apply {
+                putExtra("EXTRA_PRODUCTO", producto.nombre)
+                putExtra("EXTRA_PRECIO_KILO", producto.precioPorKilo)
+            }
+            context.startActivity(intent)
         }
     }
 
     override fun getItemCount(): Int = listaProductos.size
+
+    private fun formatearPesos(monto: Int): String {
+        val formato = NumberFormat.getCurrencyInstance(Locale("es", "CL"))
+        formato.maximumFractionDigits = 0
+        return formato.format(monto)
+    }
 }

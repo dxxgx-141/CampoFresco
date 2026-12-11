@@ -1,15 +1,12 @@
 package com.campofresco.app
 
-/**
- * Modelo del pedido que se guarda en Firebase Realtime Database.
- * Firebase serializa automáticamente las propiedades públicas.
- */
 data class Pedido(
-    val cliente: String = "",
+    val id: String = "",
+    val usuarioEmail: String = "",
     val producto: String = "",
-    val cantidad: String = "",
-    val comentario: String = "",
-    val latitud: Double = 0.0,
-    val longitud: Double = 0.0,
-    val estado: String = "pendiente"
+    val precioPorKilo: Int = 0,
+    val kilos: Double = 0.0,
+    val total: Int = 0,
+    val puntoRetiro: String = "",
+    val estado: String = "Pendiente"
 )
