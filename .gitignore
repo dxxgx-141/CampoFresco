@@ -1,0 +1,41 @@
+# Archivos sensibles y credenciales
+local.properties
+secrets.properties
+api_keys.properties
+*.env
+.env.*
+
+# Firebase (bloquea google-services.json en cualquier carpeta)
+google-services.json
+firebase-adminsdk-*.json
+service-account*.json
+
+# Llaves de firma de la app (Keystore)
+*.jks
+*.keystore
+
+# Compilación y caché de Gradle / Android
+*.iml
+.gradle/
+build/
+app/build/
+captures/
+.cxx/
+.externalNativeBuild/
+output.json
+
+# Configuración local de Android Studio
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/compiler.xml
+.idea/deploymentTargetDropDown.xml
+.idea/misc.xml
+.idea/vcs.xml
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

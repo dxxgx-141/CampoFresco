@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mapa GPS: LinearLayout con SupportMapFragment -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/blanco">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/celeste_oscuro"
+        android:gravity="center"
+        android:padding="14dp"
+        android:text="@string/mapa_titulo"
+        android:textColor="@color/blanco"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <!-- Fragmento de Google Maps -->
+    <fragment
+        android:id="@+id/mapa"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/txtCoordenadas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/amarillo_claro"
+        android:gravity="center"
+        android:padding="10dp"
+        android:text="Toca el mapa para elegir el punto de retiro"
+        android:textColor="@color/texto_oscuro"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnMiUbicacion"
+        style="@style/BotonCampoFresco"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="@color/celeste_oscuro"
+        android:text="@string/btn_usar_mi_ubicacion" />
+
+    <Button
+        android:id="@+id/btnConfirmarUbicacion"
+        style="@style/BotonAmarillo"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginBottom="12dp"
+        android:text="@string/btn_confirmar_ubicacion" />
+
+</LinearLayout>

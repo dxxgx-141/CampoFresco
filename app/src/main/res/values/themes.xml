@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema Campo Fresco: celeste, blanco y amarillo -->
+    <style name="Theme.CampoFresco" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/celeste_oscuro</item>
+        <item name="colorPrimaryVariant">@color/celeste_muy_oscuro</item>
+        <item name="colorOnPrimary">@color/blanco</item>
+        <item name="colorSecondary">@color/amarillo_oscuro</item>
+        <item name="colorSecondaryVariant">@color/amarillo</item>
+        <item name="colorOnSecondary">@color/texto_oscuro</item>
+        <item name="android:statusBarColor">@color/celeste_oscuro</item>
+        <item name="android:windowBackground">@color/blanco</item>
+    </style>
+
+    <!-- Estilo base de botones celestes -->
+    <style name="BotonCampoFresco" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="cornerRadius">24dp</item>
+    </style>
+
+    <!-- Botón de acento amarillo -->
+    <style name="BotonAmarillo" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:textColor">@color/texto_oscuro</item>
+        <item name="backgroundTint">@color/amarillo</item>
+        <item name="cornerRadius">24dp</item>
+    </style>
+
+    <!-- Títulos -->
+    <style name="TituloCampoFresco">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/celeste_muy_oscuro</item>
+    </style>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Campo Fresco</string>
+    <string name="slogan">Frutas y verduras frescas, directo a tu puerta</string>
+    <string name="btn_ofertas">Ver Ofertas y Productos</string>
+    <string name="btn_pedido">Realizar Pedido</string>
+    <string name="btn_mapa">Ubicación de Retiro (GPS)</string>
+    <string name="btn_salir">Cerrar Sesión</string>
+
+    <string name="login_titulo">Iniciar Sesión</string>
+    <string name="hint_email">Correo electrónico</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="btn_ir_registro">¿No tienes cuenta? Regístrate</string>
+    <string name="registro_titulo">Crear Cuenta</string>
+    <string name="btn_registrar">Registrarme</string>
+    <string name="btn_ir_login">Ya tengo cuenta, iniciar sesión</string>
+
+    <string name="pedido_titulo">Realizar Pedido</string>
+    <string name="hint_nombre">Tu nombre</string>
+    <string name="hint_cantidad">Cantidad (kg o unidades)</string>
+    <string name="hint_comentario">Comentario (opcional)</string>
+    <string name="btn_elegir_ubicacion">Elegir ubicación de retiro en el mapa</string>
+    <string name="btn_confirmar_pedido">Confirmar Pedido</string>
+    <string name="ubicacion_no_elegida">Ubicación de retiro: aún no elegida</string>
+
+    <string name="mapa_titulo">Punto de retiro del pedido</string>
+    <string name="btn_usar_mi_ubicacion">Usar mi ubicación actual (GPS)</string>
+    <string name="btn_confirmar_ubicacion">Confirmar punto de retiro</string>
+
+    <string name="productos">Productos</string>
+</resources>
